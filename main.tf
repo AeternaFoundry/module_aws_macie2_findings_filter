@@ -25,5 +25,12 @@ resource "aws_macie2_findings_filter" "macie2_findings_filters" {
       }
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
